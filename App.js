@@ -5,7 +5,7 @@ import {
 import Campo from './components/Campo'; 
 import Boton from './components/Boton'; 
 import TarjetaResultado from './components/TarjetaResultado'; 
-import { calcularIMC, clasificarIMC, validarMedidas } from './utils/imc'; 
+import { calcularIMC, clasificarIMC, validarMedidas, rangoPesoSaludable } from './utils/imc'; 
 import Footer from './components/Footer';
  
 export default function App() { 
@@ -25,9 +25,9 @@ export default function App() {
     } 
     const imc = calcularIMC(validacion.peso, validacion.talla); 
     const { categoria, color } = clasificarIMC(imc); 
- 
+    const rango = rangoPesoSaludable(validacion.talla);
     setError(''); 
-    setResultado({ imc, categoria, color }); 
+    setResultado({ imc, categoria, color, rango }); 
     setHistorial((prev) => [ 
       { id: Date.now().toString(), peso: validacion.peso, talla: validacion.talla, imc, categoria, color, nombre }, ...prev, 
     ]); 
@@ -74,6 +74,7 @@ export default function App() {
             imc={resultado.imc} 
             categoria={resultado.categoria} 
             color={resultado.color} 
+            rango={resultado.rango}
           /> 
         )}
         {historial.length > 0 && ( 

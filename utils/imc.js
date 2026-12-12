@@ -28,3 +28,9 @@ export function clasificarIMC(imc) {
   if (imc < 30) return { categoria: 'Sobrepeso', color: '#977130' }; 
   return { categoria: 'Obesidad', color: '#6a1010' }; 
 } 
+
+export function rangoPesoSaludable(talla) {
+  const min = 18.5 * (talla * talla);
+  const max = 24.9 * (talla * talla);
+  return { min, max };
+}

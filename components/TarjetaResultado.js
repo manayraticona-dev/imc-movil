@@ -1,12 +1,17 @@
 import React from 'react'; 
 import { StyleSheet, Text, View } from 'react-native'; 
  
-export default function TarjetaResultado({ imc, categoria, color }) { 
+export default function TarjetaResultado({ imc, categoria, color, rango }) { 
   return ( 
     <View style={[styles.tarjeta, { borderColor: color }]}> 
       <Text style={styles.titulo}>Tu IMC es</Text> 
       <Text style={[styles.valor, { color }]}>{imc.toFixed(1)}</Text> 
       <Text style={[styles.categoria, { backgroundColor: color }]}>{categoria}</Text> 
+      
+      <Text style={styles.rango}>
+        Peso saludable para tu talla: {rango.min.toFixed(1)} a {rango.max.toFixed(1)} kg
+      </Text>
+
       <Text style={styles.aviso}> 
         Valor referencial. Consulta con un profesional de salud para una evaluación completa. 
       </Text> 
